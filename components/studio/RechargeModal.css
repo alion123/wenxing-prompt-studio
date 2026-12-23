@@ -1,0 +1,327 @@
+/* Scoped Recharge Portal Modal Styles */
+.wx-recharge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(17, 14, 34, 0.56);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.wx-recharge-modal {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #e7e1f8;
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(32, 22, 74, 0.24);
+  padding: 26px 28px;
+  color: #1f1a36;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.wx-recharge-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wx-recharge-title {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #1a1533;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wx-recharge-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #706a8a;
+  line-height: 1.6;
+}
+
+.wx-recharge-close {
+  border: 1px solid #ece7fb;
+  background: #faf8ff;
+  color: #5b537a;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wx-recharge-close:hover {
+  background: #efeaff;
+  color: #4f35e8;
+}
+
+.wx-balance-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.wx-balance-box {
+  background: linear-gradient(135deg, #f8f5ff 0%, #f3f0ff 100%);
+  border: 1px solid #e6ddff;
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+
+.wx-balance-box span {
+  display: block;
+  font-size: 12px;
+  color: #6d6590;
+  margin-bottom: 4px;
+}
+
+.wx-balance-box strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #5b3df5;
+}
+
+.wx-balance-box small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7d75a0;
+  margin-left: 6px;
+}
+
+.wx-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.wx-tier-card {
+  position: relative;
+  text-align: left;
+  border: 1.5px solid #e7e1f7;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wx-tier-card:hover {
+  border-color: #a68cff;
+  transform: translateY(-2px);
+}
+
+.wx-tier-card.selected {
+  border-color: #6b4ef6;
+  background: linear-gradient(180deg, #faf8ff 0%, #f3eeff 100%);
+  box-shadow: 0 10px 24px rgba(107, 78, 246, 0.14);
+}
+
+.wx-tier-badge {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c5cff, #3b82f6);
+  color: #ffffff;
+}
+
+.wx-tier-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f1a36;
+}
+
+.wx-tier-price {
+  font-size: 24px;
+  font-weight: 900;
+  color: #5b3df5;
+  line-height: 1.15;
+}
+
+.wx-tier-price small {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6f6794;
+}
+
+.wx-tier-meta {
+  font-size: 12px;
+  color: #6b6487;
+  line-height: 1.5;
+}
+
+.wx-pay-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 18px;
+  background: #faf9fd;
+  border: 1px solid #ebe6f7;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.wx-qr-slot {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2daf6;
+  box-shadow: 0 6px 18px rgba(32, 22, 74, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  overflow: hidden;
+  color: #6d6494;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wx-qr-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wx-pay-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #484263;
+  line-height: 1.65;
+}
+
+.wx-pay-steps ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wx-email-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #dfd7fb;
+  background: #ffffff;
+  color: #5b3df5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wx-redeem-box {
+  border-top: 1px solid #ede8fa;
+  padding-top: 16px;
+}
+
+.wx-redeem-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #211c3a;
+  margin-bottom: 8px;
+}
+
+.wx-redeem-form {
+  display: flex;
+  gap: 10px;
+}
+
+.wx-redeem-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1.5px solid #ddd6f6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1c1733;
+  background: #ffffff;
+}
+
+.wx-redeem-input:focus {
+  outline: none;
+  border-color: #6b4ef6;
+  box-shadow: 0 0 0 3px rgba(107, 78, 246, 0.14);
+}
+
+.wx-redeem-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.wx-redeem-msg.ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.wx-redeem-msg.err {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.wx-recharge-topbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #d9ccff;
+  background: linear-gradient(135deg, #f6f2ff 0%, #ede6ff 100%);
+  color: #5b3df5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.wx-recharge-topbtn:hover {
+  background: linear-gradient(135deg, #7c5cff 0%, #5b3df5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(107, 78, 246, 0.28);
+}
+
+@media (max-width: 720px) {
+  .wx-recharge-modal { padding: 20px 16px; }
+  .wx-tier-grid { grid-template-columns: 1fr; }
+  .wx-pay-grid { grid-template-columns: 1fr; }
+  .wx-qr-slot { max-width: 210px; margin: 0 auto; }
+  .wx-redeem-form { flex-direction: column; }
+}

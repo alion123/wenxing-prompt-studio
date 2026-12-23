@@ -1,0 +1,650 @@
+/* Scoped styles for WenXing Auto-Popup Anime Dynamic Wallpaper Cover */
+
+.wx-cover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #070614;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+  user-select: none;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  color: #f4f1ff;
+}
+
+.wx-cover-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.wx-cover-overlay.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wx-cover-overlay.is-closing .wx-cover-stage {
+  transform: scale(1.09);
+  filter: blur(12px) brightness(1.35);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), filter 0.68s ease;
+}
+
+.wx-cover-overlay.is-closing .wx-cover-ui {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.98);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wx-cover-overlay[data-theme="violet"] .wx-cover-img {
+  filter: saturate(1.08) contrast(1.04) brightness(0.98);
+}
+.wx-cover-overlay[data-theme="cyber"] .wx-cover-img {
+  filter: hue-rotate(-14deg) saturate(1.32) contrast(1.1) brightness(0.96);
+}
+.wx-cover-overlay[data-theme="aurora"] .wx-cover-img {
+  filter: hue-rotate(-36deg) saturate(1.18) contrast(1.06) brightness(1.02);
+}
+
+.wx-cover-overlay.is-pure .wx-cover-ui,
+.wx-cover-overlay.is-pure .wx-cover-hud {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(10px);
+}
+
+.wx-cover-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 65% 35%, #1d1542 0%, #070614 70%);
+  transform: scale(1.05);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.wx-cover-overlay.is-open .wx-cover-stage {
+  transform: scale(1);
+}
+
+.wx-cover-parallax {
+  position: absolute;
+  inset: -4.5%;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.wx-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: filter 0.6s ease;
+  animation: wxCoverBreath 14s ease-in-out infinite alternate;
+}
+
+@keyframes wxCoverBreath {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.032); }
+}
+
+.wx-cover-rays {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  background: conic-gradient(
+    from 208deg at 92% 4%,
+    transparent 0deg,
+    rgba(165, 130, 255, 0.22) 10deg,
+    transparent 20deg,
+    rgba(56, 189, 248, 0.16) 30deg,
+    transparent 44deg,
+    rgba(192, 132, 252, 0.18) 54deg,
+    transparent 68deg
+  );
+  animation: wxCoverRays 9s ease-in-out infinite alternate;
+}
+
+@keyframes wxCoverRays {
+  0% { opacity: 0.38; transform: rotate(-1.5deg) scale(1); }
+  100% { opacity: 0.68; transform: rotate(2deg) scale(1.04); }
+}
+
+.wx-cover-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 85% at 18% 52%, rgba(7, 6, 22, 0.78) 0%, rgba(7, 6, 22, 0.34) 55%, transparent 100%),
+    linear-gradient(90deg, rgba(6, 5, 18, 0.84) 0%, rgba(8, 7, 24, 0.42) 38%, rgba(8, 7, 24, 0.05) 66%, rgba(8, 7, 24, 0.25) 100%),
+    linear-gradient(180deg, rgba(6, 5, 18, 0.42) 0%, transparent 22%, transparent 76%, rgba(6, 5, 18, 0.72) 100%);
+}
+
+.wx-cover-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wx-cover-slash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(124, 92, 255, 0.25) 47%,
+    rgba(232, 219, 255, 0.92) 50%,
+    rgba(56, 189, 248, 0.55) 53%,
+    transparent 62%
+  );
+  transform: translateX(-110%) skewX(-12deg);
+}
+
+.wx-cover-slash.play {
+  animation: wxCoverSlash 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wxCoverSlash {
+  0% { opacity: 0; transform: translateX(-110%) skewX(-12deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(125%) skewX(-12deg); }
+}
+
+.wx-cover-hud {
+  position: absolute;
+  inset: 22px;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.wx-cover-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(196, 181, 253, 0.48);
+  border-style: solid;
+  border-width: 0;
+}
+.wx-cover-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.wx-cover-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.wx-cover-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.wx-cover-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.wx-cover-line-top {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.35), rgba(56, 189, 248, 0.08) 35%, transparent 65%, rgba(167, 139, 250, 0.3));
+}
+
+.wx-cover-line-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 36px;
+  right: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.3), transparent 40%, rgba(56, 189, 248, 0.18) 75%, rgba(167, 139, 250, 0.35));
+}
+
+.wx-cover-ui {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  padding: 42px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  box-sizing: border-box;
+}
+
+.wx-cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wx-cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 13, 36, 0.56);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  backdrop-filter: blur(12px);
+  color: #e4dcff;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.wx-cover-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8, 0 0 22px #7c5cff;
+  animation: wxCoverDot 2s ease-in-out infinite;
+}
+
+@keyframes wxCoverDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+.wx-cover-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(12, 10, 30, 0.52);
+  backdrop-filter: blur(12px);
+  color: rgba(241, 237, 255, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.wx-cover-skip:hover {
+  background: rgba(124, 92, 255, 0.28);
+  border-color: rgba(196, 181, 253, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.wx-cover-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #d8cfff;
+}
+
+.wx-cover-hero {
+  max-width: 520px;
+  margin: auto 0;
+  padding-left: 8px;
+}
+
+.wx-cover-stagger {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wx-cover-overlay.is-open .wx-cover-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wx-cover-overlay.is-open .wx-cover-s1 { transition-delay: 0.18s; }
+.wx-cover-overlay.is-open .wx-cover-s2 { transition-delay: 0.30s; }
+.wx-cover-overlay.is-open .wx-cover-s3 { transition-delay: 0.42s; }
+.wx-cover-overlay.is-open .wx-cover-s4 { transition-delay: 0.54s; }
+.wx-cover-overlay.is-open .wx-cover-s5 { transition-delay: 0.66s; }
+
+.wx-cover-emblem-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.wx-cover-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.92), rgba(79, 70, 229, 0.85));
+  border: 1px solid rgba(216, 180, 254, 0.55);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 28px rgba(124, 92, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: wxCoverFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes wxCoverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.wx-cover-en-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wx-cover-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.wx-cover-subbrand {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(226, 217, 255, 0.78);
+}
+
+.wx-cover-title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.wx-cover-title {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 86px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.1em;
+  background: linear-gradient(115deg, #ffffff 10%, #e9ddff 42%, #c4b5fd 62%, #7dd3fc 84%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(124, 92, 255, 0.45)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+  animation: wxCoverShimmer 6s linear infinite;
+}
+
+@keyframes wxCoverShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.wx-cover-vtag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #e9ddff;
+  background: rgba(124, 92, 255, 0.24);
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  transform: translateY(-6px);
+}
+
+.wx-cover-slogan {
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  color: #f4f1ff;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 18px rgba(7, 6, 20, 0.85);
+}
+
+.wx-cover-slogan span {
+  background: linear-gradient(90deg, #c084fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wx-cover-desc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(216, 211, 240, 0.84);
+  max-width: 430px;
+  text-shadow: 0 2px 12px rgba(5, 4, 16, 0.9);
+}
+
+.wx-cover-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.wx-cover-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ddd6fe;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(18, 15, 43, 0.62);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wx-cover-chip i {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #a78bfa;
+  box-shadow: 0 0 8px #a78bfa;
+  display: inline-block;
+}
+
+.wx-cover-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.wx-cover-enter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 32px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: linear-gradient(125deg, #7c5cff 0%, #6342f5 48%, #2563eb 100%);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: 0 0 32px rgba(124, 92, 255, 0.55), 0 10px 30px rgba(10, 8, 30, 0.65);
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.wx-cover-enter::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22), transparent 36%, transparent 66%, rgba(56, 189, 248, 0.25));
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  pointer-events: none;
+}
+
+.wx-cover-enter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-24deg);
+  animation: wxCoverSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes wxCoverSweep {
+  0%, 55% { left: -80%; }
+  100% { left: 145%; }
+}
+
+.wx-cover-enter:hover {
+  transform: translateY(-2px) scale(1.025);
+  filter: brightness(1.12);
+}
+
+.wx-cover-enter:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.wx-cover-arrow {
+  transition: transform 0.25s ease;
+}
+
+.wx-cover-enter:hover .wx-cover-arrow {
+  transform: translateX(4px);
+}
+
+.wx-cover-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(214, 208, 240, 0.78);
+  cursor: pointer;
+}
+
+.wx-cover-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  background: rgba(15, 13, 38, 0.65);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0;
+}
+
+.wx-cover-check input:hover {
+  border-color: rgba(196, 181, 253, 0.85);
+}
+
+.wx-cover-check input:checked {
+  background: linear-gradient(135deg, #7c5cff, #38bdf8);
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(124, 92, 255, 0.55);
+}
+
+.wx-cover-check input:checked::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-0.5px, -1px);
+}
+
+.wx-cover-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wx-cover-hint {
+  font-size: 12px;
+  color: rgba(203, 196, 235, 0.65);
+  letter-spacing: 0.06em;
+}
+
+.wx-cover-dock {
+  position: fixed;
+  right: 44px;
+  bottom: 36px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(11, 10, 28, 0.62);
+  border: 1px solid rgba(167, 139, 250, 0.26);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  opacity: 0.82;
+  transition: opacity 0.25s ease;
+}
+
+.wx-cover-dock:hover {
+  opacity: 1;
+}
+
+.wx-cover-overlay:not(.is-open) .wx-cover-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wx-cover-dock-btn {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dcd6f7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wx-cover-dock-btn:hover {
+  background: rgba(124, 92, 255, 0.28);
+  color: #ffffff;
+}
+
+.wx-cover-dock-btn.active {
+  background: rgba(124, 92, 255, 0.42);
+  border-color: rgba(196, 181, 253, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(124, 92, 255, 0.35);
+}
+
+.wx-cover-dock-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 2px;
+}
+
+@media (max-width: 900px) {
+  .wx-cover-ui { padding: 24px 20px; }
+  .wx-cover-hud { inset: 10px; }
+  .wx-cover-dock {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  .wx-cover-hero {
+    max-width: 100%;
+    padding-bottom: 52px;
+  }
+  .wx-cover-hint {
+    display: none;
+  }
+}

@@ -37,7 +37,18 @@ export function createPagesWorker(fetcher:typeof fetch=fetch){
     if(api||url.pathname==='/_worker.js'||url.pathname==='/_routes.json')return jsonError(404,'not_found','未找到此地址。');
     if(request.method!=='GET'&&request.method!=='HEAD')return jsonError(405,'method','此页面仅支持GET或HEAD。',{Allow:'GET, HEAD'});
     const response=await env.ASSETS.fetch(request);
-    const outgoing=new Headers(response.headers);for(const [key,value]of Object.entries(headers))outgoing.set(key,value);
+    const outgoing=new Headers(response.headers);
+    outgoing.set('X-Content-Type-Options','nosniff');
+    outgoing.set('Referrer-Policy','same-origin');
+    if(url.hostname.endsWith('.pages.dev')){
+      // Prevent preview/pages.dev hostnames from cannibalizing wenxingprompt.cn in search engines.
+      outgoing.set('X-Robots-Tag','noindex, nofollow');
+    }
+    if(url.pathname.startsWith('/assets/')){
+      outgoing.set('Cache-Control','public, max-age=31536000, immutable');
+    }else if(!outgoing.has('Cache-Control')){
+      outgoing.set('Cache-Control','public, max-age=300');
+    }
     return new Response(response.body,{status:response.status,statusText:response.statusText,headers:outgoing});
   }};
 }
